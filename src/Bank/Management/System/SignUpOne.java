@@ -2,12 +2,18 @@ package Bank.Management.System;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.Random;
 
 
-public class SignUpOne extends JFrame {
-
+public class SignUpOne extends JFrame implements ActionListener {
+    long random;
+    JTextField nameField,fNameField,emailField,addressField,cityField,stateField,pinField;
     JLabel phoneNumber,pinCode,state,city,address, marital, formNo,personalDetails,name,fName,dob,gender,email;
+    JSpinner dateSpinner;
+    JRadioButton male, female, other, married, unmarried;
+    JButton next;
     SignUpOne(){
         setLayout(null);
         setSize(850,800);
@@ -16,7 +22,7 @@ public class SignUpOne extends JFrame {
 
 
         SpinnerDateModel model=new SpinnerDateModel();
-        JSpinner dateSpinner=new JSpinner(model);
+         dateSpinner=new JSpinner(model);
         dateSpinner.setBounds(300,220,400,30);
 
         JSpinner.DateEditor editor=new JSpinner.DateEditor(dateSpinner,"dd/MM/yyyy");
@@ -26,7 +32,7 @@ public class SignUpOne extends JFrame {
 
 
         Random ran = new Random();
-        long random=Math.abs((ran.nextLong()%9000L)+1000L);
+         random=Math.abs((ran.nextLong()%9000L)+1000L);
 
 
 
@@ -48,7 +54,7 @@ public class SignUpOne extends JFrame {
         name.setFont(new Font("Times New Roman",Font.PLAIN,16));
         add(name);
 
-        JTextField nameField = new JTextField();
+         nameField = new JTextField();
         nameField.setBounds(300,140,400,30);
         add(nameField);
 
@@ -59,7 +65,7 @@ public class SignUpOne extends JFrame {
         add(fName);
 
 
-        JTextField fNameField = new JTextField();
+         fNameField = new JTextField();
         fNameField.setBounds(300,190,400,30);
         add(fNameField);
 
@@ -78,12 +84,37 @@ public class SignUpOne extends JFrame {
         gender.setFont(new Font("Times New Roman",Font.PLAIN,16));
         add(gender);
 
+         male = new JRadioButton("Male");
+        male.setBounds(300,260,120,30);
+        male.setBackground(Color.WHITE);
+        add(male);
+
+         female = new JRadioButton("Female");
+        female.setBounds(420,260,120,30);
+        female.setBackground(Color.WHITE);
+        add(female);
+
+
+         other = new JRadioButton("Other");
+        other.setBounds(540,260,120,30);
+        other.setBackground(Color.WHITE);
+        add(other);
+
+
+        ButtonGroup genderGroup=new ButtonGroup();
+        genderGroup.add(male);
+        genderGroup.add(female);
+        genderGroup.add(other);
+
+
+
+
         email = new JLabel("Email:");
         email.setBounds(140,300,150,30);
         email.setFont(new Font("Times New Roman",Font.PLAIN,16));
         add(email);
 
-        JTextField emailField = new JTextField();
+         emailField = new JTextField();
         emailField.setBounds(300,300,400,30);
         add(emailField);
 
@@ -93,13 +124,34 @@ public class SignUpOne extends JFrame {
          marital.setFont(new Font("Times New Roman",Font.PLAIN,16));
         add(marital);
 
+
+
+         married = new JRadioButton("Married");
+        married.setBounds(300,340,120,30);
+        married.setBackground(Color.WHITE);
+        add(married);
+
+         unmarried = new JRadioButton("Unmarried");
+        unmarried.setBounds(420,340,120,30);
+        unmarried.setBackground(Color.WHITE);
+        add(unmarried);
+
+
+
+
+
+        ButtonGroup marriedGroup=new ButtonGroup();
+        marriedGroup.add(married);
+        marriedGroup.add(unmarried);
+
+
         address = new JLabel("Address:");
         address.setBounds(140,380,150,30);
         address.setFont(new Font("Times New Roman",Font.PLAIN,16));
         add(address);
 
 
-        JTextField addressField = new JTextField();
+         addressField = new JTextField();
         addressField.setBounds(300,380,400,30);
         add(addressField);
 
@@ -111,7 +163,7 @@ public class SignUpOne extends JFrame {
         add(city);
 
 
-        JTextField cityField = new JTextField();
+         cityField = new JTextField();
         cityField.setBounds(300,420,400,30);
         add(cityField);
 
@@ -120,7 +172,7 @@ public class SignUpOne extends JFrame {
         state.setFont(new Font("Times New Roman",Font.PLAIN,16));
         add(state);
 
-        JTextField stateField = new JTextField();
+         stateField = new JTextField();
         stateField.setBounds(300,460,400,30);
         add(stateField);
 
@@ -131,9 +183,16 @@ public class SignUpOne extends JFrame {
         add(pinCode);
 
 
-        JTextField pinField = new JTextField();
+         pinField = new JTextField();
         pinField.setBounds(300,500,400,30);
         add(pinField);
+
+         next  = new JButton("Next");
+        next.setBackground(Color.BLACK);
+        next.setForeground((Color.WHITE));
+        next.setFont(new Font("Times New Roman",Font.PLAIN,16));
+        next.setBounds(620,660,80,30);
+        add(next);
 
 
         getContentPane().setBackground(Color.WHITE);
@@ -143,7 +202,9 @@ public class SignUpOne extends JFrame {
 
     }
 
+    public void actionPerformed(ActionEvent ae){
 
+    }
 
 
     public static void main(String [] args){
