@@ -8,6 +8,8 @@ import java.util.Random;
 
 
 public class SignUpOne extends JFrame implements ActionListener {
+
+
     long random;
     JTextField nameField,fNameField,emailField,addressField,cityField,stateField,pinField;
     JLabel phoneNumber,pinCode,state,city,address, marital, formNo,personalDetails,name,fName,dob,gender,email;
@@ -192,6 +194,7 @@ public class SignUpOne extends JFrame implements ActionListener {
         next.setForeground((Color.WHITE));
         next.setFont(new Font("Times New Roman",Font.PLAIN,16));
         next.setBounds(620,660,80,30);
+        next.addActionListener(this);
         add(next);
 
 
@@ -202,9 +205,78 @@ public class SignUpOne extends JFrame implements ActionListener {
 
     }
 
-    public void actionPerformed(ActionEvent ae){
+
+    void clearForm(){
+        nameField.setText("");
+        fNameField.setText("");
+        emailField.setText("");
+        addressField.setText("");
+        cityField.setText("");
+        stateField.setText("");
+        pinField.setText("");
+
+        // Reset date to current date
+        dateSpinner.setValue(new java.util.Date());
+
+        // Clear radio buttons
+        male.setSelected(false);
+        female.setSelected(false);
+        other.setSelected(false);
+
+        married.setSelected(false);
+        unmarried.setSelected(false);
 
     }
+
+    public void actionPerformed(ActionEvent ae){
+        String formno=""+random;
+        String name = nameField.getText();
+        String fname=fNameField.getText();
+        java.util.Date selectedDate = (java.util.Date) dateSpinner.getValue();
+        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+        String dob = sdf.format(selectedDate);
+        String genderr=null;
+        if(male.isSelected()){
+            genderr="Male";
+        }else if(female.isSelected()){
+            genderr="Female";
+        }else if(other.isSelected()){
+            genderr="Other";
+        }
+        String email = emailField.getText();
+        String maritalStatus  = null;
+        if(married.isSelected()){
+            maritalStatus="Married";
+        }else if(unmarried.isSelected()){
+            maritalStatus="Unmarried";
+        }
+
+        String address=addressField.getText();
+        String city  =cityField.getText();
+        String state = stateField.getText();
+        String pin = pinField.getText();
+
+        try{
+            if(name.isEmpty()){
+                JOptionPane.showMessageDialog(null, "Name is required");
+            }else{
+                ConDB c = new ConDB();
+                String query = "INSERT INTO signup VALUES('" + formno + "','" + name + "','" + fname + "','" + dob + "','" + genderr + "','" + email + "','" + maritalStatus + "','" + address + "','" + city + "','" + state + "','" + pin + "')";
+                c.s.executeUpdate(query);
+                System.out.println("Inserted!");
+                clearForm();
+
+            }
+        }catch(Exception e){
+            System.out.println(e);
+        }
+
+
+    }
+
+
+
+
 
 
     public static void main(String [] args){

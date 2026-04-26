@@ -91,7 +91,8 @@ public class Login extends JFrame implements ActionListener {
         }else if(ae.getSource()==loginBut){
 
         }else if(ae.getSource()==register){
-
+            setVisible(false);
+            new SignUpOne().setVisible(true);
         }
     }
 
